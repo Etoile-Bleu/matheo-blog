@@ -22,8 +22,6 @@ Also on my desk: a team project at school, and a lot of CI work to keep it fast.
 
 Third year at [Epitech](https://www.epitech.eu/) Nancy. The school is project-based and largely self-directed, which I find both exhausting and exactly right for how I learn.
 
-From September 13th 2026 through March 1st 2027, two days a week (Thursdays and Fridays), I'm looking for a **part-time position**. If you're building something that matters and need a developer who cares about the whole stack, reach out.
-
 ## What I'm reading
 
 Nothing specific right now, mostly technical papers and GitHub issues related to distributed systems and sync protocols.
