@@ -4,15 +4,19 @@ showDate: false
 showReadingTime: false
 ---
 
-*Last updated: July 2026, from Nancy, France.*
+*Last updated: December 2026, from Nancy, France.*
 
 ---
 
 ## What I'm building
 
-**[MenSung](https://github.com/Etoile-Bleu/MenSung)**, an offline medication interaction checker in Rust for medical workers in war zones, refugee camps, and rural clinics. Just shipped v1.0.
+**[Druk](https://github.com/Etoile-Bleu/druk-lang-v2)**, a compiled language written in Dzongkha, rewritten from C++ to Rust on top of LLVM. v0.4.0 is out with prebuilt Linux and Windows binaries.
 
-**[ZamSync](https://github.com/Etoile-Bleu/ZamSync)**, a sync engine written in Rust for district health clinics in Bhutan that run on 2G and lose power mid-transfer, is stable and out in the world with its first outside contributors, which still feels unreal.
+**[LekThik](https://github.com/Etoile-Bleu/LekThik)**, a collaborative task board in Rust and React, used to stress-test ZamSync.
+
+**[MenSung](https://github.com/Etoile-Bleu/MenSung)**, the offline medication interaction checker, shipped v1.0 in July. **[ZamSync](https://github.com/Etoile-Bleu/ZamSync)**, the sync engine for clinics in Bhutan, is stable and now past 70 stars, with its first outside contributors.
+
+Also on my desk: a team project at school, and a lot of CI work to keep it fast.
 
 ## What I'm studying
 

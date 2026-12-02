@@ -43,11 +43,31 @@ A community dedicated server in Rust, hexagonal architecture, for Command & Conq
 
 - Code: [github.com/Etoile-Bleu/generals-forge](https://github.com/Etoile-Bleu/generals-forge)
 
+### dzong
+
+A pure Rust embedded key-value database engine built on an LSM-Tree: write-ahead log recovery, memtable, block-based SSTables with sparse indexes, an atomic manifest, and level-based compaction. Named after Bhutan's fortified monasteries. Currently v0.1, stable beta.
+
+- Code: [github.com/Etoile-Bleu/dzong](https://github.com/Etoile-Bleu/dzong)
+
 ### druk-lang
 
-An LLVM-backed compiled language written in C++. Custom front-end, parser, static type system, IR generation pipeline supporting both JIT and AOT execution.
+A compiled programming language whose keywords, identifiers and numerals are written in Dzongkha, Bhutan's national language, as a stepping stone for students alongside the Scratch-then-Python path of the national ICT curriculum. It started as an LLVM-backed C++ compiler (custom front-end, parser, static type system, JIT and AOT), then I rewrote it from scratch in Rust as a layered Cargo workspace. The rewrite ships prebuilt Linux and Windows binaries with LLVM statically linked, so `druk run` needs no toolchain at all (v0.4.0).
 
-- Code: [github.com/Etoile-Bleu/druk-lang](https://github.com/Etoile-Bleu/druk-lang)
+- Rust rewrite: [github.com/Etoile-Bleu/druk-lang-v2](https://github.com/Etoile-Bleu/druk-lang-v2)
+- Original C++ version: [github.com/Etoile-Bleu/druk-lang](https://github.com/Etoile-Bleu/druk-lang)
+
+### zamsync-primero-poc
+
+While looking at who else builds software for offline environments, I found UNICEF's Primero, a case management system used in conflict zones. Instead of guessing whether its offline sync holds up, I compiled `zamsync-core` to WebAssembly, read Primero's real queue and update code, and ran the same failure scenarios against both. Two narrow findings: last-write-wins on the same field edited offline, and a hardcoded retry ceiling that silently drops queued edits. I did not claim more than that.
+
+- Code: [github.com/Etoile-Bleu/zamsync-primero-poc](https://github.com/Etoile-Bleu/zamsync-primero-poc)
+
+### LekThik
+
+A collaborative task board in the spirit of Trello: lists and blocks on a free grid, Markdown cards with formulas and diagrams, a `Ctrl+K` command palette, live updates between users. Rust (Axum) and PostgreSQL on the back, React and TypeScript on the front, built to WCAG 2.2 AA with no tracking. It is also a real-world testbed for ZamSync.
+
+- Code: [github.com/Etoile-Bleu/LekThik](https://github.com/Etoile-Bleu/LekThik)
+- Live demo: [lekthik.weier-corp.fr](https://lekthik.weier-corp.fr)
 
 <h2 class="mt-12 text-2xl font-bold text-neutral-700 first:mt-8 dark:text-neutral-300">2025</h2>
 <hr class="w-36 border-dotted border-neutral-400" />
