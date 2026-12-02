@@ -11,11 +11,12 @@ title = "Matheo's blog"
   mainSections = ["posts"]
 
 [params.author]
-  name = "Matheo"
+  name = "Mathéo Delbarre"
   image = "img/profile.jpg"
-  headline = "Thanks for stopping by."
-  bio = "👋 French software engineer and Epitech student. Builder of ZamSync. I like tinkering with computers and playing chess."
+  headline = "Systems, compilers and offline-first software."
+  bio = "👋 French software engineer and Epitech student. Builder of ZamSync and Druk. I like tinkering with computers and playing chess."
   links = [
+    { email = "mailto:matheo.delbarre@epitech.eu" },
     { github = "https://github.com/Etoile-Bleu" },
     { linkedin = "https://www.linkedin.com/in/math%C3%A9o-delbarre/" }
   ]

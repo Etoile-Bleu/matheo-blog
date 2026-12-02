@@ -1,0 +1,46 @@
+{{- $items := site.Data.projects -}}
+{{- if .Get "featured" }}{{ $items = where $items "featured" true }}{{ end -}}
+<div class="pgrid not-prose">
+{{- range $items }}
+  {{- $p := . }}
+  <article class="pcard" id="{{ $p.id }}">
+    {{- with $p.image }}
+      {{- $alt := $p.image_alt | default $p.name }}
+      <div class="pcard-media{{ if not (resources.Get $p.image) }} pcard-media--fit{{ end }}">
+      {{- with resources.Get $p.image }}
+        {{- $r := .Resize "900x webp q85" }}
+        <img class="{{ if $p.image_light }}pcard-img-dark{{ end }}" src="{{ $r.RelPermalink }}" width="{{ $r.Width }}" height="{{ $r.Height }}" alt="{{ $alt }}" loading="lazy" decoding="async" />
+        {{- with $p.image_light }}{{ with resources.Get . }}{{ $l := .Resize "900x webp q85" }}
+        <img class="pcard-img-light" src="{{ $l.RelPermalink }}" width="{{ $l.Width }}" height="{{ $l.Height }}" alt="{{ $alt }}" loading="lazy" decoding="async" />{{ end }}{{ end }}
+      {{- else }}
+        <img src="{{ . | relURL }}" alt="{{ $alt }}" loading="lazy" decoding="async" />
+      {{- end }}
+      </div>
+    {{- end }}
+    <div class="pcard-body">
+      <div class="pcard-head">
+        <h3 class="pcard-title">{{ $p.name }}</h3>
+        <span class="pcard-status pcard-status--{{ lower $p.status }}">{{ $p.status }}</span>
+      </div>
+      <p class="pcard-tagline">{{ $p.tagline }}</p>
+      <p class="pcard-desc">{{ $p.description }}</p>
+      {{- with $p.tags }}
+      <ul class="pcard-chips">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+      {{- end }}
+      <div class="pcard-foot">
+        {{- with $p.links }}
+        <div class="pcard-links">{{ range . }}<a href="{{ .url }}" rel="noopener">{{ .label }}<span aria-hidden="true"> ↗</span></a>{{ end }}</div>
+        {{- end }}
+        {{- with $p.badges }}
+        <div class="pcard-badges">
+          {{- range . }}
+            {{- if eq . "stars" }}<img src="https://img.shields.io/github/stars/{{ $p.repo }}?style=flat-square&logo=github&label=stars&color=f97316" alt="GitHub stars" height="20" loading="lazy" />{{ end }}
+            {{- if eq . "release" }}<img src="https://img.shields.io/github/v/release/{{ $p.repo }}?style=flat-square&label=release&color=64748b" alt="Latest release" height="20" loading="lazy" />{{ end }}
+          {{- end }}
+        </div>
+        {{- end }}
+      </div>
+    </div>
+  </article>
+{{- end }}
+</div>

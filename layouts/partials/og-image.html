@@ -1,0 +1,38 @@
+{{- /* Returns the social share image for a page: an explicit one if set, otherwise a card generated at build time. */ -}}
+{{- $page := . -}}
+{{- $img := "" -}}
+{{- with $page.Params.images }}{{ with index . 0 }}{{ with resources.Get . }}{{ $img = . }}{{ end }}{{ end }}{{ end -}}
+{{- if not $img -}}
+  {{- $title := $page.Title -}}
+  {{- if $page.IsHome }}{{ $title = site.Params.author.headline | default site.Title }}{{ end -}}
+  {{- $bg := resources.Get "img/og-bg.png" -}}
+  {{- $bold := resources.Get "fonts/DejaVuSans-Bold.ttf" -}}
+  {{- $reg := resources.Get "fonts/DejaVuSans.ttf" -}}
+  {{- $lines := slice -}}
+  {{- $cur := "" -}}
+  {{- range split $title " " -}}
+    {{- $try := cond (eq $cur "") . (printf "%s %s" $cur .) -}}
+    {{- if and (gt (strings.RuneCount $try) 26) (ne $cur "") -}}
+      {{- $lines = $lines | append $cur -}}
+      {{- $cur = . -}}
+    {{- else -}}
+      {{- $cur = $try -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $lines = $lines | append $cur -}}
+  {{- if gt (len $lines) 4 -}}
+    {{- $last := index $lines 3 -}}
+    {{- $lines = first 3 $lines | append (printf "%s…" (strings.TrimRight " .,;:" $last)) -}}
+  {{- end -}}
+  {{- $size := cond (gt (len $lines) 3) 50 58 -}}
+  {{- $step := add $size 18 -}}
+  {{- $y := sub 320 (div (mul (len $lines) $step) 2) -}}
+  {{- $filters := slice (images.Text "MATHÉO DELBARRE  ·  BLOG" (dict "color" "#f97316" "size" 26 "x" 80 "y" 64 "font" $bold)) -}}
+  {{- range $i, $l := $lines -}}
+    {{- $filters = $filters | append (images.Text $l (dict "color" "#ffffff" "size" $size "x" 80 "y" (add $y (mul $i $step)) "font" $bold)) -}}
+  {{- end -}}
+  {{- $foot := cond $page.IsPage ($page.Date.Format "2 January 2006") "Systems, compilers and offline-first software" -}}
+  {{- $filters = $filters | append (images.Text (printf "%s    etoile-bleu.github.io/matheo-blog" $foot) (dict "color" "#9aa3c2" "size" 24 "x" 80 "y" 540 "font" $reg)) -}}
+  {{- $img = $bg.Filter $filters -}}
+{{- end -}}
+{{- return $img -}}

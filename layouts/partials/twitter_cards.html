@@ -1,0 +1,8 @@
+{{- $img := partial "og-image.html" . -}}
+{{- $desc := .Description | default (.Params.description) | default site.Params.description | plainify | truncate 200 -}}
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}" />
+<meta name="twitter:description" content="{{ $desc }}" />
+{{- with $img }}
+<meta name="twitter:image" content="{{ .Permalink }}" />
+{{- end }}

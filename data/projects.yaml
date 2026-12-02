@@ -1,0 +1,93 @@
+# Source of truth for the project cards on the home page and /projects.
+# featured: true -> shown on the home page. Order = display order.
+- id: zamsync
+  name: ZamSync
+  year: 2026
+  status: Stable
+  featured: true
+  tagline: Offline-first sync engine for clinics that run on 2G.
+  description: Written in Rust for district health clinics in Bhutan that lose power mid-transfer. WAL replication with Hybrid Logical Clocks and Version Vectors, mTLS, and ChaCha20-Poly1305 encryption at rest, in under 10 MB of RAM.
+  tags: [Rust, Distributed systems, Sync, Crypto]
+  repo: Etoile-Bleu/ZamSync
+  badges: [stars, release]
+  links:
+    - { label: Code, url: "https://github.com/Etoile-Bleu/ZamSync" }
+    - { label: Write-up, url: "https://dev.to/etoile_bleu/-i-built-a-sync-engine-for-clinics-that-run-on-2g-and-lose-power-mid-transfer-here-is-why-and-18od" }
+
+- id: mensung
+  name: MenSung
+  year: 2026
+  status: Stable
+  featured: true
+  tagline: Offline drug interaction checker for medical workers.
+  description: For war zones, refugee camps and rural clinics with no internet. One static Rust binary, one database file, every lookup fully local and under 5 ms. Zero false negatives, no silent correction of drug names.
+  tags: [Rust, TUI, SQLite, Medical]
+  image: img/mensung/warfarin.gif
+  image_alt: MenSung checking the interaction between acetylsalicylic acid and warfarin in a terminal
+  repo: Etoile-Bleu/MenSung
+  badges: [stars, release]
+  links:
+    - { label: Code, url: "https://github.com/Etoile-Bleu/MenSung" }
+    - { label: Write-up, url: "https://dev.to/etoile_bleu/checking-drug-interactions-in-places-where-the-internet-barely-exists-2om1" }
+
+- id: druk
+  name: Druk
+  year: 2026
+  status: Active
+  featured: true
+  tagline: A compiled language written in Dzongkha.
+  description: Keywords, identifiers and numerals in Bhutan's national language, as a stepping stone for students. Rewritten from C++ to Rust on LLVM, with a JIT, native builds, and prebuilt Linux and Windows binaries that need no toolchain.
+  tags: [Rust, LLVM, Compilers, Language design]
+  image: img/projects/druk.svg
+  image_alt: A terminal running druk run on bundled example programs
+  repo: Etoile-Bleu/druk-lang-v2
+  badges: [stars, release]
+  links:
+    - { label: Code, url: "https://github.com/Etoile-Bleu/druk-lang-v2" }
+    - { label: Original C++ version, url: "https://github.com/Etoile-Bleu/druk-lang" }
+
+- id: lekthik
+  name: LekThik
+  year: 2026
+  status: Active
+  featured: false
+  tagline: Collaborative task board, shared live.
+  description: Lists and blocks on a free grid, Markdown cards with formulas and diagrams, a Ctrl+K command palette and live updates between users. Rust (Axum) and PostgreSQL behind a React and TypeScript front end, built to WCAG 2.2 AA with no tracking. Also a real-world testbed for ZamSync.
+  tags: [Rust, TypeScript, React, PostgreSQL, Accessibility]
+  image: img/projects/lekthik.png
+  image_light: img/projects/lekthik-light.png
+  image_alt: A dark LekThik board with lists of cards laid out on a grid
+  links:
+    - { label: Code, url: "https://github.com/Etoile-Bleu/LekThik" }
+    - { label: Live demo, url: "https://lekthik.weier-corp.fr" }
+
+- id: dzong
+  name: Dzong
+  year: 2026
+  status: Beta
+  featured: false
+  tagline: Embedded key-value store on an LSM-Tree.
+  description: Pure Rust. Write-ahead log recovery, memtable, block-based SSTables with sparse indexes, an atomic manifest and level-based compaction. Named after Bhutan's fortified monasteries. v0.1.
+  tags: [Rust, Storage engines, LSM-Tree]
+  links:
+    - { label: Code, url: "https://github.com/Etoile-Bleu/dzong" }
+
+- id: primero-poc
+  name: zamsync-primero-poc
+  year: 2026
+  status: Research
+  featured: false
+  tagline: Testing someone else's offline sync, not assuming.
+  description: I compiled zamsync-core to WebAssembly, read UNICEF Primero's real queue and update code, and ran the same failure scenarios against both. Two narrow findings, and an explicit list of what I am not claiming.
+  tags: [Rust, WebAssembly, Offline-first, Analysis]
+  links:
+    - { label: Code and findings, url: "https://github.com/Etoile-Bleu/zamsync-primero-poc" }
+
+- id: generals-forge
+  name: generals-forge
+  year: 2026
+  status: Private
+  featured: false
+  tagline: Community dedicated server for C&C Generals Zero Hour.
+  description: Rust, hexagonal architecture. A twenty year old RTS with a fan base that still wants to play it online.
+  tags: [Rust, Networking, Hexagonal architecture]

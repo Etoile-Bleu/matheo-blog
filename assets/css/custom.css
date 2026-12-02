@@ -31,3 +31,50 @@ picture.rounded-full img {
   object-position: center top !important;
   border-radius: 0 !important; /* picture handles clipping */
 }
+
+/* -------------------------------------------------------
+   Project cards (shortcode: projects)
+   -------------------------------------------------------- */
+.pgrid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); margin: 1.5rem 0; text-align: start; }
+.pcard { display: flex; flex-direction: column; overflow: hidden; border: 1px solid rgb(var(--color-neutral-200)); border-radius: .85rem; background: rgb(var(--color-neutral-50)); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.pcard:hover { transform: translateY(-3px); border-color: rgb(var(--color-primary-400)); box-shadow: 0 10px 28px -12px rgba(0,0,0,.28); }
+.dark .pcard { border-color: rgb(var(--color-neutral-700)); background: rgb(var(--color-neutral-800)); }
+.dark .pcard:hover { border-color: rgb(var(--color-primary-500)); }
+.pcard-media { display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; overflow: hidden; background: #1e1e2e; border-bottom: 1px solid rgb(var(--color-neutral-200)); }
+.dark .pcard-media { border-color: rgb(var(--color-neutral-700)); }
+.pcard-media img { width: 100%; height: 100%; margin: 0; object-fit: cover; object-position: top center; }
+.pcard-media--fit img { object-fit: contain; }
+.pcard-img-light { display: block; } .pcard-img-dark { display: none; }
+.dark .pcard-img-light { display: none; } .dark .pcard-img-dark { display: block; }
+.pcard-body { display: flex; flex: 1; flex-direction: column; gap: .55rem; padding: 1.1rem 1.15rem 1rem; }
+.pcard-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.pcard-title { margin: 0 !important; font-size: 1.25rem; font-weight: 800; line-height: 1.2; }
+.pcard-tagline { margin: 0 !important; font-weight: 600; color: rgb(var(--color-primary-700)); }
+.dark .pcard-tagline { color: rgb(var(--color-primary-400)); }
+.pcard-desc { margin: 0 !important; font-size: .93rem; line-height: 1.55; color: rgb(var(--color-neutral-600)); }
+.dark .pcard-desc { color: rgb(var(--color-neutral-300)); }
+.pcard-chips { display: flex; flex-wrap: wrap; gap: .35rem; margin: .25rem 0 0 !important; padding: 0 !important; list-style: none; }
+.pcard-chips li { margin: 0 !important; padding: .1rem .55rem !important; border-radius: 9999px; font-size: .74rem; font-weight: 600; background: rgb(var(--color-neutral-200)); color: rgb(var(--color-neutral-700)); }
+.dark .pcard-chips li { background: rgb(var(--color-neutral-700)); color: rgb(var(--color-neutral-200)); }
+.pcard-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; margin-top: auto; padding-top: .7rem; }
+.pcard-links { display: flex; flex-wrap: wrap; gap: .4rem .9rem; font-size: .88rem; font-weight: 600; }
+.pcard-links a { text-decoration: none; color: rgb(var(--color-primary-700)); }
+.pcard-links a:hover { text-decoration: underline; }
+.dark .pcard-links a { color: rgb(var(--color-primary-400)); }
+.pcard-badges { display: flex; gap: .35rem; }
+.pcard-badges img { height: 20px; margin: 0; }
+.pcard-status { flex-shrink: 0; padding: .1rem .6rem; border-radius: 9999px; font-size: .72rem; font-weight: 700; letter-spacing: .02em; background: #e2e8f0; color: #334155; }
+.pcard-status--stable { background: #dcfce7; color: #166534; }
+.pcard-status--active { background: #ffedd5; color: #9a3412; }
+.pcard-status--beta { background: #fef3c7; color: #92400e; }
+.pcard-status--research { background: #e0e7ff; color: #3730a3; }
+.dark .pcard-status { background: #334155; color: #e2e8f0; }
+.dark .pcard-status--stable { background: #14532d; color: #bbf7d0; }
+.dark .pcard-status--active { background: #7c2d12; color: #fed7aa; }
+.dark .pcard-status--beta { background: #78350f; color: #fde68a; }
+.dark .pcard-status--research { background: #312e81; color: #c7d2fe; }
+@media (prefers-reduced-motion: reduce) { .pcard { transition: none; } .pcard:hover { transform: none; } }
+
+/* Home: section headings and links */
+.home-section-title { margin: 2rem 0 0 !important; font-size: 1.5rem; font-weight: 800; text-align: start; }
+.home-more { display: block; margin-top: .25rem; text-align: end; font-weight: 600; }

@@ -24,7 +24,7 @@ Third year at [Epitech](https://www.epitech.eu/) Nancy. The school is project-ba
 
 ## What I'm reading
 
-Nothing specific right now, mostly technical papers and GitHub issues related to distributed systems and sync protocols.
+The source code of other people's offline sync, mostly. I spent a good part of the summer in UNICEF's [Primero](https://github.com/primeroIMS/primero) to see how its queue and update path behave when a connection keeps failing, and I wrote down what I found in [zamsync-primero-poc](https://github.com/Etoile-Bleu/zamsync-primero-poc). Alongside that, the LLVM docs, for Druk, and technical papers and GitHub issues on distributed systems and sync protocols.
 
 ## What I'm playing
 
