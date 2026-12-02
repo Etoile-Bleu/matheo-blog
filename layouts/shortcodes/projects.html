@@ -1,4 +1,4 @@
-{{- $items := site.Data.projects -}}
+{{- $items := hugo.Data.projects -}}
 {{- if .Get "featured" }}{{ $items = where $items "featured" true }}{{ end -}}
 <div class="pgrid not-prose">
 {{- range $items }}
